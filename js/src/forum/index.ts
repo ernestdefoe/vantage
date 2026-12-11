@@ -15,9 +15,6 @@ declare const m: import('mithril').Static;
 const t = (key: string, params?: Record<string, unknown>) => app.translator.trans('ernestdefoe-vantage.forum.' + key, params as any);
 
 app.initializers.add('ernestdefoe/vantage', () => {
-  // 🚨 The dashboard is its own chunk: nothing in it loads on other pages.
-  app.routes['user.vantage'] = { path: '/u/:username/stats', component: () => import('./components/StatsPage') };
-
   // The free number: views under each post, from the payload the page already has.
   extend(CommentPost.prototype, 'footerItems', function (this: any, items: ItemList<any>) {
     const views = this.attrs.post.attribute('vantageViews');
@@ -80,3 +77,5 @@ app.initializers.add('ernestdefoe/vantage', () => {
 
   listen();
 });
+
+export { default as extend } from './extend';
