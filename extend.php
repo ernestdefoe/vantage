@@ -20,7 +20,6 @@ use ErnestDefoe\Vantage\PostViews;
 use ErnestDefoe\Vantage\Settings;
 use ErnestDefoe\Vantage\Tracking\CaptureRequest;
 use ErnestDefoe\Vantage\Tracking\CountProfileVisit;
-use ErnestDefoe\Vantage\Tracking\RequestHolder;
 use ErnestDefoe\Vantage\Tracking\Visitor;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
