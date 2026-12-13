@@ -58,9 +58,11 @@ Because the dashboard is a group permission, you can give it however you like: b
 
 ```sh
 composer require ernestdefoe/vantage
-php flarum migrate
+php flarum extension:enable ernestdefoe-vantage
 php flarum cache:clear
 ```
+
+Enabling runs Vantage's migrations; you can enable it in the admin panel instead of with the command.
 
 Running Flarum's scheduler (`php flarum schedule:run` every minute) is recommended for the 15-minute rollup and the monthly country file, but not required: without it, numbers are folded in whenever a dashboard is opened and as visitors read.
 
