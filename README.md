@@ -68,7 +68,7 @@ Running Flarum's scheduler (`php flarum schedule:run` every minute) is recommend
 
 ### Coming from FoF Discussion Views?
 
-Vantage starts counting the day it's installed. To give members their history, use **Import totals** on Vantage's settings page (or `php flarum vantage:import-discussion-views`). Each member gets the Discussion Views totals of the discussions they started, shown under "All time" as imported. They're kept apart from Vantage's own views because Discussion Views counts every time a discussion page is opened (and keeps no dates), while Vantage counts each post a reader saw, once a day. Running it again replaces the earlier import.
+Vantage starts counting the day it's installed. To give members their history, use **Import totals** on Vantage's settings page (or `php flarum vantage:import-discussion-views`). Each member gets the Discussion Views totals of the discussions they started, added to the Views tile under "All time" and labeled as imported. They stay out of the chart and the engagement rate because Discussion Views counts every time a discussion page is opened (and keeps no dates), while Vantage counts each post a reader saw, once a day. Running it again replaces the earlier import.
 
 ## Commands
 

@@ -212,9 +212,20 @@ export default class Dashboard extends Component<{ user: any }> {
       </div>
     );
 
+    // All time: the views imported from Discussion Views are part of the total,
+    // so it matches what the discussions themselves show. The rate and the
+    // chart stay on Vantage's own dated counts.
+    const imported = this.data.imported?.views ?? 0;
+
     return (
       <div className="Vantage-tiles">
-        {tile('impressions', number(tiles.impressions[0]), this.change(tiles.impressions[0], tiles.impressions[1]), t('tiles.impressions_help'))}
+        {tile(
+          'impressions',
+          number(tiles.impressions[0] + imported),
+          this.change(tiles.impressions[0], tiles.impressions[1]),
+          t('tiles.impressions_help'),
+          imported ? t('tiles.impressions_imported', { count: number(imported) }) : undefined
+        )}
         {tile('engagements', number(tiles.engagements[0]), this.change(tiles.engagements[0], tiles.engagements[1]), t('tiles.engagements_help'))}
         {tile('rate', tiles.rate[0] === null ? '—' : tiles.rate[0] + '%', this.change(tiles.rate[0], tiles.rate[1]), t('tiles.rate_help'))}
         {tile('profile_visits', number(tiles.profileVisits[0]), this.change(tiles.profileVisits[0], tiles.profileVisits[1]))}
